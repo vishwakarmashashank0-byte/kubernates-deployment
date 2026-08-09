@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ecommerce-deployer
+  namespace: ecommerce-prod
+rules:
+  - apiGroups: ["apps", ""]
+    resources: ["deployments", "pods", "services", "replicasets"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ecommerce-deployer-binding
+  namespace: ecommerce-prod
+subjects:
+  - kind: ServiceAccount
+    name: argocd-deployer
+    namespace: argocd
+roleRef:
+  kind: Role
+  name: ecommerce-deployer
+  apiGroup: rbac.authorization.k8s.io

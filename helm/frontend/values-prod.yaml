@@ -1,0 +1,15 @@
+replicaCount: 2
+image:
+  repository: ECR_REGISTRY/ecommerce-frontend
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 80
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { cpu: 200m, memory: 128Mi }
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70

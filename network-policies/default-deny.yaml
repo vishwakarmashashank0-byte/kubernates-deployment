@@ -1,0 +1,9 @@
+# Default deny all ingress; each service explicitly allows what it needs
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ecommerce-prod
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]

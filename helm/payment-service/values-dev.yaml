@@ -1,0 +1,15 @@
+replicaCount: 2
+image:
+  repository: ECR_REGISTRY/ecommerce-payment-service
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 5000
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 300m, memory: 256Mi }
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

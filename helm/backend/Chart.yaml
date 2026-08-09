@@ -1,0 +1,5 @@
+apiVersion: v2
+name: backend
+description: Helm chart for the backend service of the e-commerce platform
+version: 0.1.0
+appVersion: "1.0.0"
